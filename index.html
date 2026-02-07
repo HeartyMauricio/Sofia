@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Mon Amour 💖</title>
+
+<style>
+
+body{
+
+  margin:0;
+
+  font-family:'Comic Sans MS','Poppins',cursive;
+
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+
+  height:100vh;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  overflow:hidden;
+
+}
+
+.container{
+
+  width:90%;
+
+  max-width:600px;
+
+  background:white;
+
+  border-radius:30px;
+
+  padding:30px;
+
+  text-align:center;
+
+  box-shadow:0 10px 30px rgba(255,105,180,.3);
+
+  position:relative;
+
+  z-index:2;
+
+}
+
+h1{
+
+  color:#ff69b4;
+
+  font-size:26px;
+
+  line-height:1.4;
+
+}
+
+.btn{
+
+  margin-top:30px;
+
+  padding:15px 40px;
+
+  font-size:20px;
+
+  border:none;
+
+  border-radius:50px;
+
+  background:#ff69b4;
+
+  color:white;
+
+  cursor:pointer;
+
+  position:relative;
+
+  transition:.2s;
+
+  box-shadow:0 5px 15px rgba(255,105,180,.4);
+
+}
+
+.btn:hover{transform:scale(1.1)}
+
+.page{display:none;animation:fadeIn 1s ease}
+
+.page.active{display:block}
+
+.decorations{
+
+  display:flex;
+
+  justify-content:center;
+
+  flex-wrap:wrap;
+
+}
+
+.melody{width:120px;margin:10px}
+
+.heart{
+
+  position:absolute;
+
+  bottom:-20px;
+
+  font-size:24px;
+
+  animation:floatUp linear infinite;
+
+  opacity:.8;
+
+}
+
+@keyframes floatUp{
+
+  from{transform:translateY(0);opacity:1}
+
+  to{transform:translateY(-110vh);opacity:0}
+
+}
+
+@keyframes fadeIn{
+
+  from{opacity:0;transform:scale(.95)}
+
+  to{opacity:1;transform:scale(1)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 🎶 Música romántica -->
+
+<audio id="music" loop>
+
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2c3d2a8a69.mp3" type="audio/mpeg">
+
+</audio>
+
+<div class="container">
+
+  <!-- PARTE 1 -->
+
+  <div id="page1" class="page active">
+
+    <h1>
+
+      Gracias a ti, duermo y despierto todos los días 💗<br><br>
+
+      amo tanto como me quieres y como somos<br><br>
+
+      Te amo… ¿me quieres? 💕
+
+    </h1>
+
+    <button id="loveBtn" class="btn">💖 Te Amo 💖</button>
+
+  </div>
+
+  <!-- PARTE 2 -->
+
+  <div id="page2" class="page">
+
+    <h1>
+
+      🎀 Feliz 3 años, Mon Amour 🎀<br>
+
+      <span style="font-size:18px;">07 / 02 / 2026</span><br><br>
+
+      Gracias por ser mi amor bonito,<br>
+
+      mi niña hermosa y mi lugar seguro 💕
+
+    </h1>
+
+    <div class="decorations">
+
+      <img class="melody" src="https://i.pinimg.com/originals/33/8a/2a/338a2a56b4b7a7a0ef5c39c2e2d7c61a.png">
+
+      <img class="melody" src="https://i.pinimg.com/originals/6c/7f/28/6c7f28c3f89a5f29b2b9a6a3a47c5e7a.png">
+
+      <img class="melody" src="https://i.pinimg.com/originals/8a/6b/7d/8a6b7d7e3cfa45c1e9a4a0fcb98b23f5.png">
+
+    </div>
+
+    <h1 style="font-size:22px">
+
+      💕🐰 Te amo más de lo que puedo explicar 🐰💕
+
+    </h1>
+
+  </div>
+
+</div>
+
+<!-- 🎉 CONFETI -->
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+const btn = document.getElementById("loveBtn");
+
+const music = document.getElementById("music");
+
+let tries = 0;
+
+/* BOTÓN HUYE */
+
+btn.addEventListener("mouseover", ()=>{
+
+  if(tries < 5){
+
+    const x = Math.random()*200 - 100;
+
+    const y = Math.random()*200 - 100;
+
+    btn.style.transform = `translate(${x}px,${y}px)`;
+
+    tries++;
+
+  }
+
+});
+
+/* CLICK FINAL */
+
+btn.addEventListener("click", ()=>{
+
+  document.getElementById("page1").classList.remove("active");
+
+  document.getElementById("page2").classList.add("active");
+
+  music.play();
+
+  confetti({
+
+    particleCount: 150,
+
+    spread: 80,
+
+    origin: { y: 0.6 }
+
+  });
+
+});
+
+/* CORAZONES */
+
+function createHeart(){
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = "💗";
+
+  heart.style.left = Math.random()*100 + "vw";
+
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
